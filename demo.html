@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-NI"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./pulso.css">
+<link rel="stylesheet" href="./moderno.css">
+
+<title>Registro de clientes · Autolavado Balmaceda</title></head><body>
+<header class="site-header"><nav class="wrap nav" aria-label="Navegación"><a class="wordmark" href="./index.html"><img class="brand-mark" src="./assets/balmaceda-isotipo.svg" alt="Autolavado Balmaceda" width="52" height="52"></a><a class="outline" href="./index.html">Volver al sitio</a></nav></header>
+<main class="wrap section">
+<p class="eyebrow">Demo de operación</p><h1 class="panel-title">Clientes y retorno</h1>
+<p>Usá datos ficticios. Las visitas se guardan en este navegador.</p><p><a class="outline" href="./index.html?vista=propuesta#promocion">Ver la propuesta de promoción y precios</a></p>
+<section id="acceso" aria-labelledby="login-title">
+<form id="login">
+<h2 id="login-title">Ingresar como administrador</h2>
+<p>Acceso de prueba para el panel de clientes.</p>
+<label>Usuario<input name="user" autocomplete="username" required></label>
+<label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+<div class="actions"><button type="button" id="ejemplo-acceso" class="outline">Usar datos de demo</button><button class="button">Ingresar</button></div>
+<p id="acceso-estado" role="status"></p>
+</form>
+</section>
+<section id="panel-clientes" hidden>
+<div class="panel-toolbar"><h2 tabindex="-1" id="panel-heading">Panel de administrador</h2><button type="button" class="outline" id="salir">Cerrar sesión</button></div>
+<div class="client-grid">
+<section class="booking-card"><h2>Registrar cliente</h2>
+<form id="registro">
+<label>Nombre ficticio<input name="name" maxlength="80" required></label>
+<div class="form-grid"><label>Placa ficticia<input name="plate" placeholder="DEMO123" maxlength="16" required></label><label>Teléfono ficticio (opcional)<input name="phone" type="tel" maxlength="24" placeholder="0000 0001"></label></div>
+<label>Servicio<select name="service"></select></label>
+
+<label class="consent"><input type="checkbox" name="consent">Permiso de seguimiento simulado</label>
+<div class="actions"><button class="button">Guardar primera visita</button><button class="outline" type="button" id="example">Cargar ejemplo</button></div>
+<p id="registro-estado" role="status"></p>
+</form></section>
+<section class="booking-card" id="clientes"><h2>Buscar cliente</h2><p id="return-count" class="muted" role="status"></p>
+<form id="busqueda"><label>Placa o teléfono ficticio<input name="query" required></label><button class="button">Buscar historial</button></form>
+<p id="busqueda-estado" role="status"></p>
+<div id="ficha" hidden>
+<h3 id="cliente-nombre"></h3><p id="cliente-datos" class="muted"></p>
+<ol id="historial" class="historial"></ol>
+<form id="recompra"><label>Servicio de esta visita<select name="service"></select></label><label class="consent"><input type="checkbox" name="returnVisit" disabled>Visita atribuida a la campaña</label><div class="actions"><button class="button">Registrar visita completada</button><button class="outline" type="button" id="reminder" hidden>Preparar invitación de retorno</button></div></form>
+<div id="recordatorio" class="reminder-box" hidden>
+<label>Mensaje de retorno<textarea id="mensaje" rows="6" readonly></textarea></label><p class="muted">En una campaña real se enviaría tras confirmar la reapertura. El envío es manual.</p>
+<a id="whatsapp-recordatorio" class="button whatsapp-reminder" target="_blank" rel="noopener noreferrer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 18 3.5 21l3.7-.9A9 9 0 1 0 5 18Z"/><path d="M9 8.5c.5 2.7 2.3 4.7 5.2 5.7l1.4-1.4 1.7 1.1c-.2 1.4-1.1 2.2-2.5 2-3.7-.6-7-3.5-7.5-7.1-.1-.9.5-1.5 1.3-1.7Z"/></svg>
+<span id="whatsapp-label">Abrir WhatsApp</span>
+</a>
+</div>
+</div></section></div></section></main>
+<script defer src="./contact.js"></script><script defer src="./catalog.js"></script><script defer src="./demo.js"></script></body></html>
