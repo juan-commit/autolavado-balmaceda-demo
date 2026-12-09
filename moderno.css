@@ -255,10 +255,10 @@ body:has(#quote-form:focus-within) .whatsapp-float { visibility: hidden; }
 .menu-benefits li { margin: .18rem 0; }
 .menu-card .service-whatsapp {
   justify-content: center;
-  width: 44px;
-  height: 44px;
   min-height: 44px;
-  padding: 0;
+  padding: .55rem .75rem;
+  gap: .5rem;
+  font-size: .875rem;
   border-radius: 10px;
 }
 .whatsapp-float {

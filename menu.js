@@ -39,7 +39,7 @@ function serviceCard(item) {
   price.textContent = proposal ? 'Desde C$ ' + item.samplePrice + ' · Ejemplo' : 'Cotización según vehículo';
   button.className = 'button service-whatsapp';
   button.href = '#cotizar';
-  button.innerHTML = '<svg class="wa-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#fa-whatsapp"/></svg>';
+  button.innerHTML = '<svg class="wa-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#fa-whatsapp"/></svg><span>Agendar por WhatsApp</span>';
   button.setAttribute('aria-label', 'Agendar por WhatsApp: ' + item.name);
   button.title = 'Agendar por WhatsApp';
   button.addEventListener('click', () => {
