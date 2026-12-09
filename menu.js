@@ -37,17 +37,18 @@ function serviceCard(item) {
   detail.textContent = item.description;
   price.className = 'menu-price';
   price.textContent = proposal ? 'Desde C$ ' + item.samplePrice + ' · Ejemplo' : 'Cotización según vehículo';
-  button.className = 'button';
+  button.className = 'button service-whatsapp';
   button.href = '#cotizar';
-  button.innerHTML = '<svg class="wa-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 18 3.5 21l3.7-.9A9 9 0 1 0 5 18Z"/><path d="M9 8.5c.5 2.7 2.3 4.7 5.2 5.7l1.4-1.4 1.7 1.1c-.2 1.4-1.1 2.2-2.5 2-3.7-.6-7-3.8-7.1-6.5-.1-.9.5-1.5 1.2-1.7Z"/></svg><span>Agendar por WhatsApp</span><span aria-hidden="true">↗</span>';
+  button.innerHTML = '<svg class="wa-icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="#fa-whatsapp"/></svg>';
   button.setAttribute('aria-label', 'Agendar por WhatsApp: ' + item.name);
+  button.title = 'Agendar por WhatsApp';
   button.addEventListener('click', () => {
     form.elements.service.value = item.name;
     preview.hidden = true;
     requestAnimationFrame(() => {
       const vehicle = form.elements.vehicle;
       vehicle.focus({ preventScroll: true });
-      vehicle.scrollIntoView({ block: 'center', behavior: 'instant' });
+      vehicle.scrollIntoView({ block: 'center', behavior: 'auto' });
     });
   });
   body.append(title, price, detail, benefits, button);
@@ -59,6 +60,9 @@ const cards = catalog.services.map(serviceCard);
 document.querySelector('#menu-grid').append(...cards);
 document.querySelector('#retorno').hidden = !campaignLink;
 document.querySelector('#promocion').hidden = !proposal;
+for (const link of document.querySelectorAll('[data-section-link][hidden]')) {
+  link.hidden = document.querySelector(link.hash).hidden;
+}
 document.querySelector('#suggested-hours').hidden = !proposal;
 document.querySelector('#whatsapp-float').href = whatsappUrl(
   (modernBusiness.demo ? '[DEMO] ' : '') +
@@ -97,4 +101,3 @@ form.addEventListener('submit', event => {
   whatsapp.focus({ preventScroll: true });
   whatsapp.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 });
-

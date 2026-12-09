@@ -216,3 +216,95 @@ body:has(#quote-form:focus-within) .whatsapp-float { visibility: hidden; }
   .menu-card .button { gap: .5rem; padding-inline: .7rem; }
   .whatsapp-float { width: 46px; height: 46px; }
 }
+
+/* Navegación, servicios y acciones de contacto */
+:root { --section-offset: 88px; }
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wa-icon { display: block; width: 20px; height: 20px; fill: currentColor; }
+.pulso-header { position: sticky; top: 0; z-index: 20; background: #0b0f17; }
+.pulso-header .nav { grid-template-columns: auto 1fr auto; }
+.pulso-header .nav-links { justify-content: center; gap: clamp(.65rem, 1.55vw, 1.45rem); }
+.pulso-header [data-section-link] { position: relative; white-space: nowrap; }
+.pulso-header .nav-links [data-section-link] { padding-block: .7rem; font-size: .92rem; }
+.pulso-header .nav-links [data-section-link]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .22rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--crimson);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.pulso-header [data-section-link]:hover,
+.pulso-header [data-section-link][aria-current="location"] { color: #ff838c; }
+.pulso-header .nav-links [data-section-link]:is(:hover,:focus-visible,[aria-current="location"])::after { transform: scaleX(1); }
+.pulso-header .mobile-menu-links [aria-current="location"] { background: #2a2028; }
+#inicio, #promocion, #retorno, #servicios, #cotizar, #ubicacion { scroll-margin-top: var(--section-offset); }
+.intro .actions { gap: .75rem; }
+.intro .actions :is(.button,.outline) { min-height: 48px; }
+.hero-secondary:hover { border-color: #ff838c; }
+#servicios { max-width: 1180px; padding-block: clamp(44px, 6vw, 88px); }
+#servicios .section-heading { margin-bottom: 1.25rem; }
+.menu-grid.services { gap: clamp(12px, 1.5vw, 18px); }
+.menu-grid .menu-photo { height: clamp(128px, 15vw, 168px); }
+.menu-grid .menu-card > div { gap: .36rem; padding: 14px 16px 15px; }
+.menu-grid .menu-card h3 { font-size: clamp(1.25rem, 1.6vw, 1.55rem); }
+.menu-grid .menu-card p { font-size: .88rem; margin: 0; }
+.menu-grid .menu-benefits { margin: .15rem 0 .45rem; font-size: .84rem; }
+.menu-benefits li { margin: .18rem 0; }
+.menu-card .service-whatsapp {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+}
+.whatsapp-float {
+  width: 52px;
+  height: 52px;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  border: 2px solid #ff838c;
+  background: #a82533;
+  color: #fff;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.whatsapp-float:hover { background: #bf2b3b; color: #fff; transform: translateY(-2px); }
+.whatsapp-float .wa-icon { width: 27px; height: 27px; }
+@media (min-width: 1100px) {
+  .menu-grid.services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  :root { --section-offset: 76px; }
+  .pulso-header .nav { grid-template-columns: minmax(0, 1fr) auto; }
+  .pulso-header .nav-links { display: none; }
+  .pulso-header .mobile-menu { display: block; position: relative; }
+  .pulso-header .mobile-menu summary { cursor: pointer; padding: .55rem .6rem; }
+  .pulso-header .mobile-menu-links {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    min-width: 156px;
+    display: grid;
+    padding: .4rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    z-index: 2;
+  }
+  .pulso-header .mobile-menu-links a { padding: .55rem .7rem; border-radius: 7px; }
+  .pulso-header .reserve-label { display: none; }
+  .pulso-header .reserve-short { display: inline; }
+}
+@media (max-width: 700px) {
+  .menu-grid .menu-photo { height: clamp(142px, 38vw, 177px); }
+  .whatsapp-float { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulso-header .nav-links [data-section-link]::after, .whatsapp-float { transition: none; }
+  .whatsapp-float:hover { transform: none; }
+}

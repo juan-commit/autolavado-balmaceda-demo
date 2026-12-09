@@ -43,18 +43,42 @@ if ('IntersectionObserver' in window) {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (!preference.matches) {
-        target.animate(
-          [{ opacity: .5, transform: 'translateY(15px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 650, easing: 'cubic-bezier(.2,.72,.3,1)' }
-        );
-      }
+      if (preference.matches || !target.animate) continue;
+      target.animate(
+        [{ opacity: .22, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 620, easing: 'cubic-bezier(.2,.72,.3,1)' }
+      );
     }
-  }, { threshold: .2 });
-  document.querySelectorAll('h1, main h2, .process-grid > div, .combo-card, .booking form, .footer-main > *')
+  }, { threshold: .12 });
+  document.querySelectorAll('.intro-copy h1, .return-content, .section-heading, .filters, .menu-card, .booking-layout > div, .booking form, .location-map, .footer-main > *')
     .forEach(element => reveal.observe(element));
 }
 schedule();
+
+const sectionLinks = [...document.querySelectorAll('[data-section-link]')].filter(link => !link.hidden);
+if (sectionLinks.length) {
+  const sections = [...new Set(sectionLinks.map(link => document.querySelector(link.hash)))];
+  const header = document.querySelector('.pulso-header');
+  let scrollFrame;
+  function updateActiveSection() {
+    scrollFrame = undefined;
+    const marker = header.offsetHeight + 36;
+    let activeSection = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= marker) activeSection = section;
+    }
+    for (const link of sectionLinks) {
+      if (link.hash === '#' + activeSection.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function queueActiveSection() {
+    if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateActiveSection);
+  }
+  window.addEventListener('scroll', queueActiveSection, { passive: true });
+  window.addEventListener('resize', queueActiveSection);
+  updateActiveSection();
+}
 
 const mobileMenu = document.querySelector('.mobile-menu');
 if (mobileMenu) {
